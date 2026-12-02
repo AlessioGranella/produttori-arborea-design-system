@@ -89,9 +89,10 @@ export function Template() {
                     <button type="button" onClick={() => copia(t.sorgente)} title="Copia">
                       <code>{copiato === t.sorgente ? 'Copiato' : t.sorgente}</code>
                     </button>
-                    <a className="pa-btn pa-btn--secondary pa-btn--s dx-tpl__apri" href={t.link}
+                    <a className="pa-btn pa-btn--secondary pa-btn--s dx-tpl__apri"
+                       href={t.link.startsWith('http') ? t.link : asset(t.link)}
                        target="_blank" rel="noopener noreferrer">
-                      {t.strumento === 'Canva' ? 'Apri in Canva' : 'Apri l’anteprima'}
+                      {t.link.endsWith('.zip') ? 'Scarica i file' : t.strumento === 'Canva' ? 'Apri in Canva' : t.strumento === 'Illustrator' ? 'Apri il PDF' : 'Apri l’anteprima'}
                     </a>
                   </div>
                 </div>

@@ -27,6 +27,8 @@ pacchetto packaging-quarta-gamma     packaging/quarta-gamma
 pacchetto packaging-linea-del-fresco packaging/linea-del-fresco
 pacchetto packaging-patate           packaging/patate
 pacchetto packaging-primoverde       packaging
+pacchetto template-banner-300x500  template-file/banner-300x500
+pacchetto template-pagina-sartiglia-meridoro  template-file/pagina-sartiglia-meridoro
 pacchetto produttori-arborea-asset icone loghi texture illustrazioni paesaggi soggetti font
 
 echo "archivi pronti in $OUT"

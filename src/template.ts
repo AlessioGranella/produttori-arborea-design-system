@@ -5,9 +5,9 @@ export type Template = {
   titolo: string;
   segmento: 'ortofrutta' | 'carni' | 'agrozoo' | 'corporate';
   formato: string;
-  strumento: 'Canva' | 'HTML → Elementor';
+  strumento: 'Canva' | 'HTML → Elementor' | 'Illustrator' | 'Illustrator · Canva' | 'HTML · Illustrator · Canva';
   sorgente: string;          // id del design Canva o percorso del file
-  link: string;              // apre il file: design Canva o anteprima online
+  link: string;              // apre il file: design Canva, anteprima online o zip in brand/download/
   uso: string;
   regole: string[];
   produzione?: string;       // come si fa un nuovo esemplare
@@ -56,6 +56,36 @@ export const famiglie: { gruppo: string; testo: string; voci: Template[] }[] = [
           'Ogni testo riusa un elemento esistente della pagina: un testo aggiunto nasce nel font di default.',
         ],
         produzione: 'Nato dal resize Canva del master A5 e riallineato a mano sul registro A5. Si duplica, non si modifica.',
+      },
+      {
+        slug: 'locandina-campagna-a4', pagine: 1, segmento: 'carni',
+        titolo: 'Locandina di campagna A4', formato: 'A4 · 210 × 297 mm + 3 mm di abbondanza · CMYK',
+        strumento: 'Illustrator', sorgente: 'Produttori Arborea/Rosso Pregio/Locandina A4 Come ti pare e brace/',
+        link: 'https://alessiogranella.github.io/produttori-arborea-design-system/brand/template/locandina-campagna-a4.pdf',
+        uso: 'Il post 4:5 di una campagna portato sul foglio A4 da stampare, con il QR verso la pagina del marchio (qui Rossopregio, «Come ti pare e brace»).',
+        regole: [
+          'Si ricompone dai livelli del post, con le stesse proporzioni: la larghezza del post diventa la larghezza al vivo (216 mm).',
+          'Lo spazio in più dell’A4 va in basso, sul fondo allungato col suo rosso pieno: lì stanno il QR e l’endorser centrato.',
+          'Titolo in Fredoka Medium, testo in Fredoka Regular, bianchi; marchio di segmento in testa, endorser in piede.',
+          'QR vettoriale nero 100 K su tassello bianco squadrato, allineato al testo, senza scritte accanto.',
+          'Pagina 216 × 303 mm con TrimBox sul rifilo; CMYK, copertura massima sotto il 300%.',
+        ],
+        produzione: 'build.py fa il PDF di stampa (PyMuPDF + Ghostscript CMYK), build_ai.py il file Illustrator editabile a livelli (Sfondo, Mano, Titolo, Forchetta e bistecca, Testo, Marchi, QR Code). Per un’altra campagna si cambiano livelli, testi e URL del QR.',
+      },
+      {
+        slug: 'pagina-sartiglia', pagine: 1, segmento: 'agrozoo',
+        titolo: 'Pagina pubblicitaria libretto (Sartiglia)', formato: '135 × 195 mm + 3 mm di abbondanza · CMYK',
+        strumento: 'Illustrator · Canva', sorgente: 'Produttori Arborea/Meridoro/Pagina Sartiglia/',
+        link: 'brand/download/template-pagina-sartiglia-meridoro.zip',
+        uso: 'La pagina Meridoro «La buona crescita» nei libretti di eventi (Sartiglia di Oristano): il prodotto in confezione e il QR verso la sua pagina sul sito (qui FiberFeed).',
+        regole: [
+          'Logo Meridoro carne in testa, titolo in Fredoka Medium campagna su due righe strette; la mano col mangime sale fin sotto il titolo e i fili passano davanti a «crescita».',
+          'Paragrafo in Fredoka Regular campagna, centrato su tre righe, subito sotto la mano sul paesaggio inciso.',
+          'In basso come la patella Primoverde GDO Week: la confezione grande a sinistra, a destra in colonna l’endorser Produttori Arborea e sotto il QR largo quanto il logo.',
+          'QR vettoriale campagna su quadrato bianco ad angoli vivi, senza scritte accanto; si prova la lettura sul file finale.',
+          'La confezione appoggia sul prato con un’ombra di contatto che segue la base, mai staccata.',
+        ],
+        produzione: 'In Meridoro/Pagina Sartiglia/lavoro: build.py fa il PDF piatto, livelli.py separa i livelli (fondo ripulito da testi e loghi, mangime davanti, ombra, QR) e crea_ai.jsx monta il file Illustrator a livelli e il PDF a testi vivi da caricare in Canva. Per un altro prodotto si cambiano confezione e URL del QR.',
       },
       {
         slug: 'volantino-a5', pagine: 2, segmento: 'corporate',
@@ -138,6 +168,27 @@ export const famiglie: { gruppo: string; testo: string; voci: Template[] }[] = [
           'Le icone di prodotto con il loro stelo fanno da cornice in alto e in basso.',
           'Una comunicazione per storia: giorno, punto vendita, motivo.',
         ],
+      },
+    ],
+  },
+  {
+    gruppo: 'Pubblicità online',
+    testo: 'Banner display per testate e concessionarie. Si consegnano JPG leggeri a misura reale e @2×; i livelli aperti vivono in Illustrator e in Canva.',
+    voci: [
+      {
+        slug: 'banner-300x500', pagine: 1, segmento: 'ortofrutta',
+        titolo: 'Banner 300×500 di campagna', formato: 'Web · 300 × 500 px (+ @2× 600 × 1000)',
+        strumento: 'HTML · Illustrator · Canva', sorgente: 'Primo Verde/Templates/Banner 300x500/',
+        link: 'brand/download/template-banner-300x500.zip',
+        uso: 'Un prodotto Primoverde della campagna «Cogli l’ottimo» con il suo packaging, cliccabile verso la pagina del marchio (primo uso: Casteddu Online, patate).',
+        regole: [
+          'Composizione presa dalla patella GDO Week: paesaggio illustrato su verde, campagna in basso.',
+          'La mano con il prodotto rompe il titolo: due dita passano sopra «Cogli l’ottimo».',
+          'Logo Primoverde centrato in testa; paragrafo centrato in Fredoka Regular 12,5 px.',
+          'Il packaging sta in basso a sinistra; endorser Produttori Arborea a destra, sopra il pulsante «Scopri di più».',
+          'Niente QR e niente dicitura UE nel formato web.',
+        ],
+        produzione: 'Si copia la cartella del master e si lanciano build.py, esporta_livelli.py, crea_svg.py e crea_pdf_canva.py: escono JPG/PNG, l’SVG per Illustrator e il PDF a livelli da importare in Canva (istruzioni nel README).',
       },
     ],
   },
